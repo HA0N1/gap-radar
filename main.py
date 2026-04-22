@@ -1,13 +1,13 @@
 from fastapi import FastAPI
+from app.database import engine, Base
+from app.routers import auth
+# 앱 시작 시 테이블 자동생성
+Base.metadata.create_all(bind=engine)
 
-app = FastAPI()
+app = FastAPI(title="GapRadar API", version="1.0.0")
 
+app.include_router(auth.router, prefix="/auth",tags=["auth"])
 
 @app.get("/")
 def read_root():
-    return {"message": "Hello, World!"}
-
-
-@app.get("items/{item_id}")
-def read_item(item_id: int, q: str = None):
-    return {"item_id": item_id, "q": q}
+    return {"message": "GapRadar is running"}
