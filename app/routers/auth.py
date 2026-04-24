@@ -10,6 +10,6 @@ router = APIRouter()
 def register(data: UserCreateRequest, db: Session = Depends(get_db)):
     return auth_service.register(data, db)
 
-@router.post("/login")
+@router.post("/login", response_model=TokenResponse, status_code=status.HTTP_200_OK)
 def login(data:LoginRequest, db: Session = Depends(get_db)):
     return auth_service.login(data, db)

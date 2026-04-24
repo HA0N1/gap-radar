@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime
-from datetime import datetime
+from sqlalchemy.sql import func
 from app.database import Base
 
 
@@ -11,4 +11,4 @@ class User(Base):
     password = Column(String, nullable=False)
     slack_webhook_url = Column(String, nullable=True)
     discord_webhook_url = Column(String, nullable=True)
-    created_at = Column(DateTime, default=datetime)
+    created_at = Column(DateTime, server_default=func.now())
